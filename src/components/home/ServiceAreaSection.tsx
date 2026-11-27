@@ -9,7 +9,7 @@ export default function ServiceAreaSection() {
         <h2 className="section-title mb-4">Serving Customers Across Gujarat</h2>
         <p className="text-[#666666] leading-relaxed mb-6 max-w-2xl mx-auto">
           JAS INTERIOR provides custom furniture manufacturing and delivery services across all of Gujarat.
-          We are based in Vadodara and serve customers from Ahmedabad to Surat, Rajkot to Bharuch and beyond.
+          We are based in Ahmedabad and serve customers across all Gujarat, from Vadodara to Surat, Rajkot to Bhavnagar and beyond.
         </p>
         <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-[#c8941a]/20 text-sm text-[#555555] mb-8">
           <Truck size={16} className="text-[#c8941a]" />

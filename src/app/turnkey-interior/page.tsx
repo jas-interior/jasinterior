@@ -35,7 +35,7 @@ export default function TurnkeyInteriorPage() {
                   2 BHK | 3 BHK | 4 BHK Interior Packages
                 </div>
                 <div className="inline-block bg-[#e8e4dc] text-[#2d2a26] text-xs font-bold px-4 py-2 rounded-full tracking-wider ml-0 sm:ml-3">
-                  Serving All Gujarat | Vadodara
+                  Serving All Gujarat | Ahmedabad
                 </div>
               </div>
               <Link href="/contact" className="inline-flex items-center gap-3 bg-[#1a1a1a] text-white px-8 py-4 text-xs font-bold uppercase tracking-wider hover:bg-[#c8941a] transition-colors">

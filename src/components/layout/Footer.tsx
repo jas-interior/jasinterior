@@ -53,7 +53,7 @@ export default function Footer() {
             </div>
             <div className="bg-[#faf9f6] p-5 rounded-xl border border-[#eaeaea]">
               <h4 className="text-sm font-bold text-[#111] mb-2">Where is your showroom and factory located?</h4>
-              <p className="text-xs text-[#606060] leading-relaxed">Our premium booking office (JAS INTERIOR) is located in Vadodara, and our direct manufacturing factory outlet (FM FURNITURE) is located in Navrangpura, Ahmedabad.</p>
+              <p className="text-xs text-[#606060] leading-relaxed">Our manufacturing factory and experience center is located at Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405.</p>
             </div>
             <div className="bg-[#faf9f6] p-5 rounded-xl border border-[#eaeaea]">
               <h4 className="text-sm font-bold text-[#111] mb-2">Do you deliver across Gujarat?</h4>
@@ -88,7 +88,7 @@ export default function Footer() {
               <div className="flex items-start gap-3">
                 <MapPin size={14} className="text-[#c8941a] mt-0.5 flex-shrink-0" />
                 <p className="text-xs text-[#606060] leading-relaxed">
-                  Shop No. 1, Maa Complex, Near Uma Char Rasta,<br />Waghodiya Road, Vadodara, Gujarat, India
+                  Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405
                 </p>
               </div>
               <a href="tel:8866531993" className="flex items-center gap-3 text-sm text-[#555555] hover:text-[#c8941a] transition-colors">
@@ -150,7 +150,7 @@ export default function Footer() {
       <div className="border-t border-[#eaeaea] px-4 py-5 mb-[70px] lg:mb-0">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-[#444] text-center">&copy; {new Date().getFullYear()} JAS INTERIOR. All rights reserved. | Premium Custom Furniture Manufacturer | All Gujarat Service</p>
-          <p className="text-xs text-[#444]">Vadodara, Gujarat, India</p>
+          <p className="text-xs text-[#444]">Ahmedabad, Gujarat, India</p>
         </div>
       </div>
     </footer>

@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     template: '%s | JAS INTERIOR',
   },
   description:
-    'JAS INTERIOR is a premium custom furniture manufacturer in Gujarat. Custom sofas, beds, wardrobes, dining tables, TV units & more. Made-to-order furniture across all Gujarat. Based in Vadodara.',
+    'JAS INTERIOR is a premium custom furniture manufacturer in Gujarat. Custom sofas, beds, wardrobes, dining tables, TV units & more. Made-to-order furniture across all Gujarat. Based in Ahmedabad.',
   keywords: [
-    'JAS Interior', 'JAS Interior Vadodara', 'custom furniture manufacturer Gujarat',
-    'premium furniture manufacturer Gujarat', 'custom furniture Vadodara',
-    'custom sofa manufacturer Vadodara', 'custom bed manufacturer Vadodara',
-    'custom wardrobe manufacturer Vadodara', 'custom dining table manufacturer',
-    'furniture manufacturer Vadodara', 'made to order furniture Gujarat',
+    'JAS Interior', 'JAS Interior Ahmedabad', 'custom furniture manufacturer Gujarat',
+    'premium furniture manufacturer Gujarat', 'custom furniture Ahmedabad',
+    'custom sofa manufacturer Ahmedabad', 'custom bed manufacturer Ahmedabad',
+    'custom wardrobe manufacturer Ahmedabad', 'custom dining table manufacturer',
+    'furniture manufacturer Ahmedabad', 'made to order furniture Gujarat',
     'premium custom furniture Gujarat',
   ],
   openGraph: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'JAS INTERIOR',
     title: 'JAS INTERIOR | Premium Custom Furniture Manufacturer in Gujarat',
     description:
-      'Premium custom furniture manufacturer in Gujarat. Made-to-order sofas, beds, wardrobes, dining tables & more. Serving all Gujarat from Vadodara.',
+      'Premium custom furniture manufacturer in Gujarat. Made-to-order sofas, beds, wardrobes, dining tables & more. Serving all Gujarat from Ahmedabad.',
     images: [{ url: '/logo.webp', width: 512, height: 512, alt: 'JAS INTERIOR Logo' }],
   },
   twitter: {
@@ -47,36 +47,24 @@ const schemaOrg = {
   '@context': 'https://schema.org',
   '@type': ['LocalBusiness', 'FurnitureStore', 'Organization'],
   name: 'JAS INTERIOR',
-  alternateName: 'FM FURNITURE',
-  description: 'Premium Custom Furniture Manufacturer & Factory Outlet in Gujarat. Specializing in luxury sofas, beds, wardrobes, and custom interior solutions.',
+  description: 'Premium Custom Furniture Manufacturer & Factory in Gujarat. Specializing in luxury sofas, beds, wardrobes, and custom interior solutions.',
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,
   image: `${SITE_URL}/logo.webp`,
   telephone: '+918866531993',
   email: 'support@jasinterior.store',
-  address: [
-    {
-      '@type': 'PostalAddress',
-      streetAddress: 'Shop No. 1, Maa Complex, Near Uma Char Rasta, Waghodiya Road',
-      addressLocality: 'Vadodara',
-      addressRegion: 'Gujarat',
-      postalCode: '390019',
-      addressCountry: 'IN',
-    },
-    {
-      '@type': 'PostalAddress',
-      streetAddress: 'Mangalmurti Complex, B-3, Ashram Rd, opp. city gold cinema, Vishalpur, Navrangpura',
-      addressLocality: 'Ahmedabad',
-      addressRegion: 'Gujarat',
-      postalCode: '380009',
-      addressCountry: 'IN',
-      name: 'FM Furniture Factory Outlet'
-    }
-  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol',
+    addressLocality: 'Ahmedabad',
+    addressRegion: 'Gujarat',
+    postalCode: '382405',
+    addressCountry: 'IN',
+  },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: '22.3072',
-    longitude: '73.1812',
+    latitude: '22.9734',
+    longitude: '72.5855',
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -85,7 +73,7 @@ const schemaOrg = {
     closes: '20:00',
   },
   priceRange: '₹₹₹',
-  hasMap: 'https://maps.google.com/?q=Waghodiya+Road+Vadodara+Gujarat',
+  hasMap: 'https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405',
   areaServed: {
     '@type': 'State',
     name: 'Gujarat',
@@ -112,7 +100,7 @@ const faqSchema = {
       name: 'Where is your showroom and factory located?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Our premium booking office (JAS INTERIOR) is located in Vadodara, and our direct manufacturing factory outlet (FM FURNITURE) is located in Navrangpura, Ahmedabad.'
+        text: 'Our manufacturing factory and experience center is located at Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405.'
       }
     },
     {

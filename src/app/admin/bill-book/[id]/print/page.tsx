@@ -125,9 +125,9 @@ export default function PrintBillPage() {
                'Invoice From :'}
             </h3>
             <p className="font-bold text-lg text-gray-900 leading-tight mb-1">JAS INTERIOR</p>
-            <p className="text-sm text-gray-600 font-medium">Shop No. 1, Maa Complex</p>
-            <p className="text-sm text-gray-600 font-medium">Near Uma Char Rasta, Waghodiya Road</p>
-            <p className="text-sm text-gray-600 font-medium">Vadodara, Gujarat</p>
+            <p className="text-sm text-gray-600 font-medium">Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump</p>
+            <p className="text-sm text-gray-600 font-medium">Vishala Narol Highway, Near Arvee Denim Factory, Narol</p>
+            <p className="text-sm text-gray-600 font-medium">Ahmedabad, Gujarat – 382405</p>
             <p className="text-sm font-bold text-gray-800 mt-1">Ph: +91 88665 31993</p>
           </div>
           <div className="w-[45%] text-right">

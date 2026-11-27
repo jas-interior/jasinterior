@@ -12,7 +12,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'JAS INTERIOR | Premium Custom Furniture Manufacturer in Gujarat',
-  description: 'JAS INTERIOR – Premium custom furniture manufacturer in Gujarat. Custom sofas, beds, wardrobes, dining tables, TV units & more. Made-to-order furniture from Vadodara, serving all Gujarat.',
+  description: 'JAS INTERIOR – Premium custom furniture manufacturer in Gujarat. Custom sofas, beds, wardrobes, dining tables, TV units & more. Made-to-order furniture from Ahmedabad, serving all Gujarat.',
   alternates: { canonical: '/' },
 }
 

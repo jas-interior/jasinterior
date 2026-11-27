@@ -10,7 +10,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/contact',
     '/shop',
     '/custom-furniture',
-    '/locations/vadodara',
     '/locations/ahmedabad',
     '/inquiry'
   ].map((route) => ({

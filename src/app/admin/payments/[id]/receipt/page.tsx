@@ -92,9 +92,9 @@ function PaymentReceiptPrint() {
             <div className="w-[45%]">
               <h3 className="bg-[#1e293b] text-white inline-block px-3 py-1 text-xs font-bold mb-3 tracking-wider uppercase">Received By :</h3>
               <p className="font-bold text-lg text-gray-900 mb-1">JAS INTERIOR</p>
-              <p className="text-sm text-gray-600">Shop No. 1, Maa Complex</p>
-              <p className="text-sm text-gray-600">Near Uma Char Rasta, Waghodiya Road</p>
-              <p className="text-sm text-gray-600">Vadodara, Gujarat</p>
+              <p className="text-sm text-gray-600">Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump</p>
+              <p className="text-sm text-gray-600">Vishala Narol Highway, Near Arvee Denim Factory, Narol</p>
+              <p className="text-sm text-gray-600">Ahmedabad, Gujarat – 382405</p>
               <p className="text-sm font-bold text-gray-800 mt-1">Ph: +91 88665 31993</p>
             </div>
             <div className="w-[45%] text-right">

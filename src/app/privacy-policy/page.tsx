@@ -30,7 +30,7 @@ export default function PrivacyPolicyPage() {
           <p>All online payments are processed securely through Razorpay. We do not store your credit card or bank account details on our servers.</p>
 
           <h2 className="text-xl text-[#111111] font-semibold mt-8 mb-4">5. Contact Us</h2>
-          <p>If you have any questions about this Privacy Policy, please contact us at 8866531993 or visit our showroom at Shop No. 1, Maa Complex, Near Uma Char Rasta, Waghodiya Road, Vadodara, Gujarat.</p>
+          <p>If you have any questions about this Privacy Policy, please contact us at 8866531993 or visit our showroom / factory at Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405.</p>
         </div>
       </div>
     </MainLayout>

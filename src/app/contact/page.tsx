@@ -4,7 +4,7 @@ import ContactForm from './ContactForm'
 
 export const metadata = {
   title: 'Contact JAS INTERIOR | Custom Furniture in Gujarat',
-  description: 'Get in touch with JAS INTERIOR. Visit our showroom in Vadodara or contact us for custom furniture inquiries across Gujarat.',
+  description: 'Get in touch with JAS INTERIOR. Visit our factory & experience center in Ahmedabad or contact us for custom furniture inquiries across Gujarat.',
 }
 
 export default function ContactPage() {
@@ -40,12 +40,12 @@ export default function ContactPage() {
 
             <div className="bg-white border border-[#eaeaea] rounded-2xl p-6">
               <div className="w-12 h-12 bg-[#c8941a]/10 rounded-full flex items-center justify-center mb-4"><MapPin className="text-[#c8941a]" /></div>
-              <h3 className="font-semibold text-[#111111] mb-4">Our Showroom / Factory</h3>
+              <h3 className="font-semibold text-[#111111] mb-4">Our Factory & Experience Center</h3>
               <p className="text-sm text-[#555555] leading-relaxed mb-4">
-                Shop No. 1, Maa Complex,<br />
-                Near Uma Char Rasta,<br />
-                Waghodiya Road, Vadodara,<br />
-                Gujarat, India
+                Plot No. 2, A-One Estate,<br />
+                Opp. Nayara Petrol Pump,<br />
+                Vishala Narol Highway, Near Arvee Denim Factory,<br />
+                Narol, Ahmedabad, Gujarat – 382405
               </p>
               <div className="flex items-center gap-2 text-sm text-[#666666]"><Clock size={16} className="text-[#555]" /> Open Mon-Sat, 10 AM - 8 PM</div>
             </div>

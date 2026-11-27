@@ -21,7 +21,7 @@ export default function WhyChooseSection() {
               <div className="w-8 h-px bg-[#c8941a]" /><span className="text-xs text-[#c8941a] font-semibold uppercase tracking-widest">Why JAS Interior</span>
             </div>
             <h2 className="section-title mb-4">Why Choose<br /><span style={{ background:'linear-gradient(135deg,#c8941a,#e9a825)', WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text' }}>JAS INTERIOR?</span></h2>
-            <p className="text-[#666666] leading-relaxed mb-8">We are a premium custom furniture manufacturer based in Vadodara, Gujarat. Every piece of furniture we create is made-to-order, crafted to your exact specifications.</p>
+            <p className="text-[#666666] leading-relaxed mb-8">We are a premium custom furniture manufacturer based in Ahmedabad, Gujarat. Every piece of furniture we create is made-to-order, crafted to your exact specifications.</p>
             <a href="/custom-furniture" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl btn-gold font-semibold">Get Custom Quote</a>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

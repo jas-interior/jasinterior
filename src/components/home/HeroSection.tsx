@@ -14,7 +14,7 @@ export default function HeroSection() {
           <div className="animate-fade-in-up mt-8 lg:mt-0">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#c8941a]/30 bg-[#c8941a]/5 mb-6">
               <MapPin size={14} className="text-[#c8941a]" />
-              <span className="text-xs text-[#c8941a] font-semibold tracking-widest uppercase">Vadodara, Gujarat</span>
+              <span className="text-xs text-[#c8941a] font-semibold tracking-widest uppercase">Ahmedabad, Gujarat</span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6" style={{ fontFamily: 'Playfair Display, Georgia, serif' }}>
               <span className="text-[#f5f5f0]">Premium Custom</span><br />
@@ -27,11 +27,13 @@ export default function HeroSection() {
               <span className="text-sm text-[#888]">All Gujarat Service Available &nbsp;|&nbsp; Delivery Charges Extra</span>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
-              <Link href="/locations/vadodara" className="flex flex-col items-center justify-center gap-1 px-6 py-4 rounded-xl btn-gold text-white text-sm font-semibold flex-1 text-center leading-tight">
-                <span>JAS Interior Location</span><span className="text-[10px] opacity-80 uppercase tracking-wider">Our Vadodara Office</span>
+              <Link href="/locations/ahmedabad" className="flex flex-col items-center justify-center gap-1 px-6 py-4 rounded-xl btn-gold text-white text-sm font-semibold flex-1 text-center leading-tight">
+                <span>Visit Our Factory & Showroom</span>
+                <span className="text-[10px] opacity-90 uppercase tracking-wider">Narol, Ahmedabad (Direct Manufacturer)</span>
               </Link>
-              <Link href="/locations/ahmedabad" className="flex flex-col items-center justify-center gap-1 px-6 py-4 rounded-xl bg-white border border-[#c8941a] text-[#111111] text-sm font-semibold hover:bg-[#faf9f6] flex-1 text-center leading-tight">
-                <span>FM Furniture Location</span><span className="text-[10px] text-[#555] uppercase tracking-wider">Ahmedabad Factory Outlet</span>
+              <Link href="/custom-furniture" className="flex flex-col items-center justify-center gap-1 px-6 py-4 rounded-xl bg-white border border-[#c8941a] text-[#111111] text-sm font-semibold hover:bg-[#faf9f6] flex-1 text-center leading-tight">
+                <span>Custom Furniture</span>
+                <span className="text-[10px] text-[#555] uppercase tracking-wider">Made To Your Order</span>
               </Link>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">

@@ -9,10 +9,10 @@ export default function AhmedabadLocationPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
             <h1 className="text-4xl md:text-5xl font-bold text-[#111111] mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-              FM FURNITURE - <span className="text-[#c8941a]">Ahmedabad Factory Outlet</span>
+              JAS INTERIOR - <span className="text-[#c8941a]">Ahmedabad Factory & Experience Center</span>
             </h1>
             <p className="text-lg text-[#666666] leading-relaxed">
-              Welcome to the manufacturing heart of our brand. FM Furniture is our state-of-the-art factory outlet where raw materials are transformed into luxurious masterpieces. Enjoy direct factory prices and unparalleled quality.
+              Welcome to the manufacturing heart of JAS INTERIOR. Our state-of-the-art factory and experience center is where raw materials are transformed into luxurious masterpieces. Enjoy direct factory prices and unparalleled quality.
             </p>
           </div>
 
@@ -28,7 +28,7 @@ export default function AhmedabadLocationPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-[#111111] mb-1">Address</h3>
-                      <p className="text-[#666666]">Mangalmurti Complex, B-3, Ashram Rd, opp. city gold cinema, Vishalpur, Muslim Society, Navrangpura, Ahmedabad, Gujarat 380009</p>
+                      <p className="text-[#666666]">Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405</p>
                     </div>
                   </div>
 
@@ -38,7 +38,7 @@ export default function AhmedabadLocationPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-[#111111] mb-1">Contact Details</h3>
-                      <p className="text-[#666666]">Phone: +91 8866531993, +91 8866581993</p>
+                      <p className="text-[#666666]">Phone: +91 8866531993, +91 9574285584</p>
                     </div>
                   </div>
 
@@ -71,7 +71,7 @@ export default function AhmedabadLocationPage() {
             <div className="animate-fade-in-up animate-delay-200">
               <div className="bg-white p-2 rounded-2xl border border-[#eaeaea] shadow-lg h-[600px]">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3671.7745924764586!2d72.570605!3d23.032047100000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85f45f5e6a01%3A0x4e5c6057e5b3b25f!2sTHE%20FM%20FURNITURE!5e0!3m2!1sen!2sin!4v1789670701286!5m2!1sen!2sin" 
+                  src="https://maps.google.com/maps?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                   width="100%" 
                   height="100%" 
                   style={{ border: 0, borderRadius: '12px' }} 
@@ -81,7 +81,7 @@ export default function AhmedabadLocationPage() {
                 </iframe>
               </div>
               <div className="mt-6 flex gap-4">
-                <a href="https://maps.google.com/maps?q=THE+FM+FURNITURE,+Ahmedabad" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 rounded-xl btn-gold text-white font-semibold">
+                <a href="https://maps.google.com/maps?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405" target="_blank" rel="noopener noreferrer" className="flex-1 text-center py-4 rounded-xl btn-gold text-white font-semibold">
                   Get Directions
                 </a>
                 <Link href="/shop" className="flex-1 text-center py-4 rounded-xl btn-outline-gold font-semibold">
