@@ -38,7 +38,7 @@ export default function AhmedabadLocationPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-[#111111] mb-1">Contact Details</h3>
-                      <p className="text-[#666666]">Phone: +91 8866531993, +91 9574285584</p>
+                      <p className="text-[#666666]">Phone: +91 8866531993</p>
                     </div>
                   </div>
 

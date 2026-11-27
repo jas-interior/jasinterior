@@ -13,7 +13,6 @@ INSERT INTO site_settings (key, value) VALUES
   ('brand_name', 'JAS INTERIOR'),
   ('tagline', 'Premium Custom Furniture Manufacturer'),
   ('support_number', '8866531993'),
-  ('contact_shahwaj', '9574285584'),
   ('contact_akash', '9173293129'),
   ('whatsapp_number', '918866531993'),
   ('email', ''),

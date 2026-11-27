@@ -82,10 +82,6 @@ export default function AdminSettings() {
               <input type="text" value={settings['whatsapp_number'] || ''} onChange={e => handleChange('whatsapp_number', e.target.value)} className="input-gold" placeholder="e.g. 918866531993" />
             </div>
             <div>
-              <label className="block text-xs text-[#555] mb-1">Contact Shahwaj</label>
-              <input type="text" value={settings['contact_shahwaj'] || ''} onChange={e => handleChange('contact_shahwaj', e.target.value)} className="input-gold" />
-            </div>
-            <div>
               <label className="block text-xs text-[#555] mb-1">Contact Akash</label>
               <input type="text" value={settings['contact_akash'] || ''} onChange={e => handleChange('contact_akash', e.target.value)} className="input-gold" />
             </div>

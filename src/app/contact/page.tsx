@@ -26,7 +26,6 @@ export default function ContactPage() {
               <h3 className="font-semibold text-[#111111] mb-4">Contact Numbers</h3>
               <div className="space-y-3">
                 <a href="tel:8866531993" className="flex items-center gap-3 text-[#555555] hover:text-[#c8941a]"><Phone size={16} className="text-[#555]" /> 8866531993 (Support)</a>
-                <a href="tel:9574285584" className="flex items-center gap-3 text-[#555555] hover:text-[#c8941a]"><Phone size={16} className="text-[#555]" /> 9574285584 (Shahwaj Khan)</a>
                 <a href="tel:9173293129" className="flex items-center gap-3 text-[#555555] hover:text-[#c8941a]"><Phone size={16} className="text-[#555]" /> 9173293129 (Akash Parmar)</a>
               </div>
             </div>

@@ -94,9 +94,6 @@ export default function Footer() {
               <a href="tel:8866531993" className="flex items-center gap-3 text-sm text-[#555555] hover:text-[#c8941a] transition-colors">
                 <Phone size={13} className="text-[#c8941a]" /><span>8866531993 (Support)</span>
               </a>
-              <a href="tel:9574285584" className="flex items-center gap-3 text-xs text-[#606060] hover:text-[#c8941a] transition-colors">
-                <Phone size={11} className="text-[#c8941a]/60" /><span>Shahwaj Khan: 9574285584</span>
-              </a>
               <a href="tel:9173293129" className="flex items-center gap-3 text-xs text-[#606060] hover:text-[#c8941a] transition-colors">
                 <Phone size={11} className="text-[#c8941a]/60" /><span>Akash Parmar: 9173293129</span>
               </a>
