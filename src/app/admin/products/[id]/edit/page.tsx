@@ -1,9 +1,9 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
-import { ArrowLeft, Save } from 'lucide-react'
+import { ArrowLeft, Save, Upload, X } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 export default function EditProductPage() {
@@ -15,6 +15,11 @@ export default function EditProductPage() {
   const [saving, setSaving] = useState(false)
   const [categories, setCategories] = useState<any[]>([])
   const [variants, setVariants] = useState<{size: string, price: string}[]>([])
+  const [imageUrls, setImageUrls] = useState<string[]>([])
+  const [manualUrl, setManualUrl] = useState('')
+  const [isUploading, setIsUploading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
   const [formData, setFormData] = useState({
     title: '',
     slug: '',
@@ -38,6 +43,7 @@ export default function EditProductPage() {
       if (catsRes.data) setCategories(catsRes.data)
       if (prodRes.data) {
         const p = prodRes.data
+        if (p.images && Array.isArray(p.images)) setImageUrls(p.images)
         if (p.variants) setVariants(p.variants.map((v:any) => ({ size: v.size, price: v.price.toString() })));
         setFormData({
           title: p.title || '',
@@ -59,6 +65,83 @@ export default function EditProductPage() {
     loadData()
   }, [id, router])
 
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (fileInputRef.current) fileInputRef.current.value = ''
+
+    setIsUploading(true)
+    const toastId = toast.loading('Compressing & Uploading image...')
+
+    try {
+      const img = new window.Image()
+      const objectUrl = URL.createObjectURL(file)
+      img.src = objectUrl
+
+      await new Promise((resolve, reject) => {
+        img.onload = resolve
+        img.onerror = reject
+      })
+
+      const canvas = document.createElement('canvas')
+      const size = Math.min(img.width, img.height)
+      canvas.width = Math.min(size, 1200)
+      canvas.height = Math.min(size, 1200)
+      const ctx = canvas.getContext('2d')
+
+      const startX = (img.width - size) / 2
+      const startY = (img.height - size) / 2
+      ctx?.drawImage(img, startX, startY, size, size, 0, 0, canvas.width, canvas.height)
+
+      const blob: Blob = await new Promise((resolve, reject) => {
+        canvas.toBlob((b) => {
+          if (b) resolve(b)
+          else reject(new Error('Canvas to Blob failed'))
+        }, 'image/webp', 0.85)
+      })
+
+      const supabase = createClient()
+      const safeSeoName = (formData.slug || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      const fileName = `${safeSeoName}-${Date.now()}.webp`
+
+      const { error } = await supabase.storage.from('products').upload(fileName, blob, {
+        contentType: 'image/webp',
+        cacheControl: '3600',
+        upsert: false
+      })
+
+      if (error) {
+        if (error.message.includes('row-level security') || error.message.includes('policy') || (error as any).statusCode === '403') {
+          throw new Error('Supabase Storage Policy missing. Run the SQL policy in Supabase SQL editor to allow uploads to products bucket.')
+        }
+        if (error.message.includes('Bucket not found')) {
+          throw new Error('Supabase Storage bucket "products" does not exist. Please create it in your Supabase dashboard and make it public.')
+        }
+        throw error
+      }
+
+      const { data: { publicUrl } } = supabase.storage.from('products').getPublicUrl(fileName)
+      setImageUrls(prev => [...prev, publicUrl])
+      toast.success('Image compressed & uploaded!', { id: toastId })
+    } catch (err: any) {
+      console.error(err)
+      toast.error(err.message || 'Image upload failed', { id: toastId, duration: 6000 })
+    } finally {
+      setIsUploading(false)
+    }
+  }
+
+  const handleAddManualUrl = () => {
+    if (!manualUrl.trim()) return
+    setImageUrls(prev => [...prev, manualUrl.trim()])
+    setManualUrl('')
+    toast.success('Image link added!')
+  }
+
+  const removeImage = (idx: number) => {
+    setImageUrls(imageUrls.filter((_, i) => i !== idx))
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setSaving(true)
@@ -77,6 +160,7 @@ export default function EditProductPage() {
         price_enabled: formData.price_enabled,
         featured: formData.featured,
         active: formData.active,
+        images: imageUrls,
         variants: variants.filter(v => v.size && v.price).map(v => ({ size: v.size, price: Number(v.price) }))
       }
 
@@ -129,6 +213,53 @@ export default function EditProductPage() {
           <div>
             <label className="block text-xs text-[#555] mb-1">Description</label>
             <textarea rows={4} value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} className="input-gold resize-none" />
+          </div>
+        </div>
+
+        {/* Images Manager */}
+        <div className="bg-white border border-[#eaeaea] p-6 rounded-2xl space-y-4">
+          <div className="flex items-center justify-between mb-2">
+            <div>
+              <h2 className="text-lg font-semibold text-[#111111]">Product Images</h2>
+              <p className="text-xs text-[#777]">Upload photo from device or paste direct image URL</p>
+            </div>
+            <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" className="hidden" />
+          </div>
+
+          {/* Direct URL input fallback */}
+          <div className="flex gap-2 mb-4">
+            <input 
+              type="text" 
+              value={manualUrl} 
+              onChange={(e) => setManualUrl(e.target.value)} 
+              placeholder="Paste Image URL directly (https://...)" 
+              className="input-gold text-xs h-9 flex-1" 
+            />
+            <button 
+              type="button" 
+              onClick={handleAddManualUrl} 
+              className="px-4 py-2 bg-[#111111] hover:bg-[#333333] text-white text-xs font-semibold rounded-lg shrink-0 transition-colors"
+            >
+              Add URL
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {imageUrls.map((url, i) => (
+              <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-white border border-[#eaeaea] group">
+                <img src={url} alt="" className="w-full h-full object-cover" />
+                <button type="button" onClick={() => removeImage(i)} className="absolute top-2 right-2 w-6 h-6 bg-red-500/80 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"><X size={14} /></button>
+              </div>
+            ))}
+            <button 
+              type="button" 
+              onClick={() => fileInputRef.current?.click()} 
+              disabled={isUploading}
+              className="aspect-square rounded-lg border-2 border-dashed border-[#eaeaea] hover:border-[#c8941a]/40 flex flex-col items-center justify-center text-[#666666] hover:text-[#c8941a] transition-colors disabled:opacity-50"
+            >
+              <Upload size={24} className="mb-2" />
+              <span className="text-xs font-semibold">{isUploading ? 'Uploading...' : 'Upload Image'}</span>
+            </button>
           </div>
         </div>
 
