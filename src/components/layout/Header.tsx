@@ -10,6 +10,7 @@ import CartDrawer from '@/components/cart/CartDrawer'
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/shop', label: 'Shop' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/turnkey-interior', label: 'Turnkey Interior' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },

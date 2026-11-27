@@ -175,7 +175,7 @@ export default function ProductClient({ product }: { product: Product }) {
                 </>
               ) : (
                 <>
-                  <a href={getWhatsAppLink(WHATSAPP_NUMBER, getProductInquiryMessage(product.title))} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-green-700/20 border border-green-700/30 text-green-400 font-semibold"><MessageSquare size={18} /> Chat on WhatsApp</a>
+                  <a href={getWhatsAppLink(WHATSAPP_NUMBER, getProductInquiryMessage(product.title, `https://www.jasinterior.store/product/${product.slug}`))} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 py-4 rounded-xl bg-green-700/20 border border-green-700/30 text-green-400 font-semibold"><MessageSquare size={18} /> Chat on WhatsApp</a>
                   <Link href={`/inquiry?product=${product.slug}`} className="w-full flex items-center justify-center gap-2 py-4 rounded-xl btn-gold font-semibold">Get Custom Quote</Link>
                 </>
               )}

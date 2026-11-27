@@ -2,14 +2,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { LayoutDashboard, ShoppingBag, Grid, ShoppingCart, MessageSquare, FileText, Settings, LogOut, Menu, X, Users } from 'lucide-react'
+import { LayoutDashboard, ShoppingBag, Grid, ShoppingCart, MessageSquare, FileText, Settings, LogOut, Menu, X, Users, Image as ImageIcon } from 'lucide-react'
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { href: '/admin/products', label: 'Products', icon: ShoppingBag },
+  { href: '/admin/gallery', label: 'Gallery / Bulk Upload', icon: ImageIcon },
   { href: '/admin/categories', label: 'Categories', icon: Grid },
-  { href: '/admin/interior-ideas', label: 'Interior Ideas', icon: ShoppingBag }, // Will fix import
+  { href: '/admin/interior-ideas', label: 'Interior Ideas', icon: ShoppingBag },
   { href: '/admin/inquiries', label: 'Inquiries', icon: MessageSquare },
   { href: '/admin/bill-book', label: 'Bill Book / POS', icon: FileText },
   { href: '/admin/clients', label: 'Clients / Khata', icon: Users },

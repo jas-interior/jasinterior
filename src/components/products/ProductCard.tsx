@@ -91,7 +91,7 @@ export default function ProductCard({ product }: { product: Product }) {
               </>
             ) : (
               <>
-                <a href={getWhatsAppLink(WHATSAPP_NUMBER, getProductInquiryMessage(product.title))} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-green-700/20 border border-green-700/30 text-green-400 hover:bg-green-700/30 text-xs font-semibold transition-colors"><MessageSquare size={13} /> WhatsApp</a>
+                <a href={getWhatsAppLink(WHATSAPP_NUMBER, getProductInquiryMessage(product.title, `https://www.jasinterior.store/product/${product.slug}`))} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg bg-green-700/20 border border-green-700/30 text-green-400 hover:bg-green-700/30 text-xs font-semibold transition-colors"><MessageSquare size={13} /> WhatsApp</a>
                 <Link href={`/inquiry?product=${product.slug}`} className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg btn-gold text-xs font-semibold">Get Quote</Link>
               </>
             )}

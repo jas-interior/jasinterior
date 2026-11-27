@@ -12,7 +12,7 @@ const categories = [
   { name: 'T Table', href: '/shop/t-table' },
 ]
 const quickLinks = [
-  { name: 'Home', href: '/' }, { name: 'Shop', href: '/shop' },
+  { name: 'Home', href: '/' }, { name: 'Shop', href: '/shop' }, { name: 'Design Gallery', href: '/gallery' },
   { name: 'Custom Furniture', href: '/custom-furniture' }, { name: 'About Us', href: '/about' },
   { name: 'Blog', href: '/blog' }, { name: 'Inquiry', href: '/inquiry' }, { name: 'Contact', href: '/contact' },
 ]

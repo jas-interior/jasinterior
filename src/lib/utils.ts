@@ -52,8 +52,11 @@ export function getOrderWhatsAppMessage(order: {
   return `*JAS INTERIOR - ORDER CONFIRMATION*\n\nOrder ID: ${order.order_number}\nCustomer: ${order.customer_name}\nProduct: ${order.product_title || 'Multiple Items'}\nAmount: ₹${order.total_amount.toLocaleString('en-IN')}\nPayment: ${order.payment_status.toUpperCase()}\n\nThank you for choosing JAS INTERIOR!`
 }
 
-export function getProductInquiryMessage(productName: string): string {
-  return `Hello JAS INTERIOR, I am interested in *${productName}*. I would like to know more about customization options and pricing. Please get in touch with me.`
+export function getProductInquiryMessage(productName: string, productUrl?: string): string {
+  if (productUrl) {
+    return `Hello JAS INTERIOR, I am interested in: *${productName}*.\n\nProduct Link: ${productUrl}\n\nPlease share details and customization options.`
+  }
+  return `Hello JAS INTERIOR, I am interested in: *${productName}*.\n\nPlease share details and customization options.`
 }
 
 export function truncate(text: string, length: number): string {
