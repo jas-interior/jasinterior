@@ -166,10 +166,16 @@ export default function EditBillBookPage() {
       const { error: itemsError } = await supabase.from('invoice_items').insert(itemsToInsert)
       if (itemsError) throw itemsError
 
-      // 3. Sync Payments table if paid_amount on form > existing payments sum
-      const { data: existingPays } = await supabase.from('payments').select('amount').eq('invoice_id', invoice.id)
+      // 3. Sync Payments table
+      const { data: existingPays } = await supabase.from('payments').select('*').eq('invoice_id', invoice.id)
       const existingSum = (existingPays || []).reduce((acc, p) => acc + Number(p.amount || 0), 0)
-      if (advanceReceived > existingSum && customerMobile) {
+      if (existingPays && existingPays.length === 1 && advanceReceived !== existingSum) {
+        // If there is only 1 payment on this invoice (e.g. initial payment), update it cleanly
+        await supabase.from('payments').update({
+          amount: advanceReceived,
+          payment_mode: paymentMode
+        }).eq('id', existingPays[0].id)
+      } else if (advanceReceived > existingSum && customerMobile) {
         const diff = advanceReceived - existingSum
         await supabase.from('payments').insert({
           invoice_id: invoice.id,
@@ -325,6 +331,33 @@ export default function EditBillBookPage() {
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-medium">₹</span>
                     <input type="number" min="0" max={totalAmount} value={advanceReceived || ''} onChange={e => setAdvanceReceived(parseFloat(e.target.value) || 0)} className="w-full bg-white border border-gray-200 pl-8 pr-4 py-2.5 rounded-xl text-sm font-bold text-green-600 focus:outline-none focus:border-[#c8941a] transition-colors" />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    <button
+                      type="button"
+                      onClick={() => setAdvanceReceived(totalAmount)}
+                      className="text-[11px] font-bold px-2 py-0.5 bg-[#c8941a]/15 text-[#c8941a] hover:bg-[#c8941a]/25 rounded transition-colors"
+                    >
+                      Full Paid (₹{totalAmount.toLocaleString('en-IN')})
+                    </button>
+                    {totalAmount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setAdvanceReceived(Math.round(totalAmount / 2))}
+                        className="text-[11px] font-medium px-2 py-0.5 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded transition-colors"
+                      >
+                        50% Advance
+                      </button>
+                    )}
+                    {advanceReceived > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setAdvanceReceived(0)}
+                        className="text-[11px] font-medium px-1.5 py-0.5 text-gray-400 hover:text-red-500 rounded"
+                      >
+                        Clear
+                      </button>
+                    )}
                   </div>
                 </div>
                 <div>

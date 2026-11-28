@@ -136,6 +136,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              // Prevent accidental number alterations via mouse wheel on number inputs
+              document.addEventListener('wheel', function(e) {
+                if (document.activeElement && document.activeElement.type === 'number') {
+                  document.activeElement.blur();
+                }
+              }, { passive: true });
+
+              // Prevent ArrowUp and ArrowDown from accidentally altering prices on number inputs
+              document.addEventListener('keydown', function(e) {
+                if (document.activeElement && document.activeElement.type === 'number') {
+                  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                  }
+                }
+              });
+            `
+          }}
+        />
       </head>
       <body className="bg-brand-black text-brand-white antialiased">
         {children}
