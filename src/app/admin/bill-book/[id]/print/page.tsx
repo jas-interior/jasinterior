@@ -4,6 +4,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Printer, ArrowLeft, Send } from 'lucide-react'
 import Link from 'next/link'
+import { generateBillSlug, generateBillTitle } from '@/lib/bill-slug'
 
 export default function PrintBillPage() {
   const params = useParams()
@@ -16,23 +17,45 @@ export default function PrintBillPage() {
   useEffect(() => {
     const loadInvoice = async () => {
       const supabase = createClient()
+      const paramStr = String(params.id || '')
       
-      const { data: inv, error: invErr } = await supabase.from('invoices').select('*').eq('id', params.id).single()
-      if (invErr) {
-        console.error(invErr)
+      const uuidMatch = paramStr.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i)
+      const invMatch = paramStr.match(/jas-(?:inv|ord|rec|qt)-(\d+)/i)
+      const numMatch = paramStr.match(/\b(\d{4,6})\b/)
+
+      let inv = null
+      if (uuidMatch) {
+        const { data } = await supabase.from('invoices').select('*').eq('id', uuidMatch[0]).single()
+        inv = data
+      } else if (invMatch) {
+        const { data } = await supabase.from('invoices').select('*').ilike('invoice_number', invMatch[0]).single()
+        inv = data
+      } else if (numMatch) {
+        const { data } = await supabase.from('invoices').select('*').ilike('invoice_number', `%${numMatch[1]}`).single()
+        inv = data
+      } else {
+        const { data } = await supabase.from('invoices').select('*').eq('id', paramStr).single()
+        inv = data
+      }
+
+      if (!inv) {
         setLoading(false)
         return
       }
       setInvoice(inv)
 
-      const { data: itm } = await supabase.from('invoice_items').select('*').eq('invoice_id', params.id).order('created_at', { ascending: true })
+      const title = generateBillTitle(inv.customer_name, inv.invoice_number)
+      document.title = title
+
+      const invId = inv.id
+      const { data: itm } = await supabase.from('invoice_items').select('*').eq('invoice_id', invId).order('created_at', { ascending: true })
       if (itm) setItems(itm)
 
-      const { data: pay } = await supabase.from('payments').select('*').eq('invoice_id', params.id).order('created_at', { ascending: true })
+      const { data: pay } = await supabase.from('payments').select('*').eq('invoice_id', invId).order('created_at', { ascending: true })
       if (pay && pay.length > 0) {
         setPayments(pay)
       } else {
-        const { data: oldPay } = await supabase.from('invoice_payments').select('*').eq('invoice_id', params.id).order('created_at', { ascending: true })
+        const { data: oldPay } = await supabase.from('invoice_payments').select('*').eq('invoice_id', invId).order('created_at', { ascending: true })
         if (oldPay) setPayments(oldPay)
       }
 
@@ -45,7 +68,9 @@ export default function PrintBillPage() {
   if (!invoice) return <div className="min-h-screen flex items-center justify-center bg-gray-50">Invoice not found.</div>
 
   const pendingAmount = invoice.total_amount - invoice.paid_amount;
-  const whatsappMessage = `Hello ${invoice.customer_name},\n\nHere is your invoice ${invoice.invoice_number} from JAS INTERIOR.\n\nTotal Amount: ₹${invoice.total_amount.toLocaleString('en-IN')}\nAdvance Paid: ₹${invoice.paid_amount.toLocaleString('en-IN')}\nBalance Due: ₹${pendingAmount.toLocaleString('en-IN')}\n\nYou can view and download your detailed bill here: https://jasinterior.store/admin/bill-book/${invoice.id}/print\n\nThank you for choosing JAS INTERIOR!`;
+  const billSlug = generateBillSlug(invoice.customer_name, invoice.invoice_number, invoice.id);
+  const billUrl = `https://www.jasinterior.store/bill/${billSlug}`;
+  const whatsappMessage = `Hello ${invoice.customer_name ? invoice.customer_name.trim() : 'Customer'},\n\nHere is your invoice ${invoice.invoice_number} from JAS INTERIOR.\n\nTotal Amount: ₹${invoice.total_amount.toLocaleString('en-IN')}\nAdvance Paid: ₹${invoice.paid_amount.toLocaleString('en-IN')}\nBalance Due: ₹${pendingAmount.toLocaleString('en-IN')}\n\nYou can view and download your detailed bill here: ${billUrl}\n\nThank you for choosing JAS INTERIOR!`;
 
   return (
     <div className="min-h-screen bg-gray-100 py-6 print:py-0 print:bg-white text-black font-sans flex flex-col items-center">
@@ -80,7 +105,12 @@ export default function PrintBillPage() {
             <Send size={18} /> WhatsApp
           </a>
           <button 
-            onClick={() => window.print()}
+            onClick={() => {
+              if (invoice) {
+                document.title = generateBillTitle(invoice.customer_name, invoice.invoice_number);
+              }
+              window.print();
+            }}
             className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 bg-black hover:bg-gray-800 text-white font-bold rounded-xl transition-all shadow-sm"
           >
             <Printer size={18} /> Download / Print PDF

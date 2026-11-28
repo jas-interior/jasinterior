@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { Plus, Search, FileText, Download, CheckCircle, Clock, AlertCircle, Trash2, Edit } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { generateBillSlug } from '@/lib/bill-slug'
 
 export default function BillBookPage() {
   const [invoices, setInvoices] = useState<any[]>([])
@@ -186,7 +187,7 @@ export default function BillBookPage() {
                           <Link href={`/admin/bill-book/${item.id}/edit`} className="inline-flex items-center justify-center p-2 text-gray-400 hover:text-[#c8941a] hover:bg-[#c8941a]/10 rounded-lg transition-colors">
                             <Edit size={18} />
                           </Link>
-                          <Link href={`/admin/bill-book/${item.id}/print`} target="_blank" className="inline-flex items-center justify-center p-2 text-gray-400 hover:text-black hover:bg-gray-100 rounded-lg transition-colors">
+                          <Link href={`/bill/${generateBillSlug(item.customer_name, item.invoice_number, item.id)}`} target="_blank" className="inline-flex items-center justify-center p-2 text-gray-400 hover:text-black hover:bg-gray-100 rounded-lg transition-colors" title="Print / Download Bill">
                             <FileText size={18} />
                           </Link>
                           <button onClick={() => handleDelete(item.id)} className="inline-flex items-center justify-center p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors">

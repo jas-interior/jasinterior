@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { User, Phone, MapPin, ArrowLeft, Plus, FileText, Edit, Receipt } from 'lucide-react'
+import { generateBillSlug } from '@/lib/bill-slug'
 
 interface Client {
   id: string
@@ -171,7 +172,7 @@ export default function ClientProfilePage() {
                     <td className="px-5 py-3 text-right font-bold text-gray-900">₹{Number(inv.total_amount).toLocaleString('en-IN')}</td>
                     <td className="px-5 py-3">
                       <div className="flex items-center justify-center gap-2">
-                        <Link href={`/admin/bill-book/${inv.id}/print`} target="_blank" className="p-1.5 text-gray-400 hover:text-black hover:bg-gray-100 rounded-lg" title="Print">
+                        <Link href={`/bill/${generateBillSlug(client.full_name, inv.invoice_number, inv.id)}`} target="_blank" className="p-1.5 text-gray-400 hover:text-black hover:bg-gray-100 rounded-lg" title="Print / Download Bill">
                           <FileText size={14} />
                         </Link>
                         <Link href={`/admin/bill-book/${inv.id}/edit`} className="p-1.5 text-gray-400 hover:text-amber-500 hover:bg-amber-50 rounded-lg" title="Edit">

@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import { ArrowLeft, Plus, Trash2, Save, Printer } from 'lucide-react'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
+import { generateBillSlug } from '@/lib/bill-slug'
 
 interface InvoiceItem {
   id: string
@@ -167,7 +168,7 @@ function NewBillBookForm() {
       if (itemsError) throw itemsError
 
       toast.success('Bill generated successfully!', { id: toastId })
-      router.push(`/admin/bill-book/${invoice.id}/print`)
+      router.push(`/bill/${generateBillSlug(customerName, invoice.invoice_number, invoice.id)}`)
 
     } catch (error: any) {
       console.error(error)
