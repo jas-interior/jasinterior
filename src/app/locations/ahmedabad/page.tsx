@@ -125,10 +125,10 @@ export default function AhmedabadLocationPage() {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: '22.9734',
-      longitude: '72.5855'
+      latitude: '22.9752267',
+      longitude: '72.5685398'
     },
-    hasMap: 'https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405',
+    hasMap: 'https://www.google.com/maps/place/JAS+INTERIOR/@22.9752267,72.5685398,17z/data=!3m1!4b1!4m6!3m5!1s0x395e85b813accfa1:0x690883fe6c0361d8',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -237,7 +237,7 @@ export default function AhmedabadLocationPage() {
                   <span>Call: 8866531993</span>
                 </a>
                 <a
-                  href="https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405"
+                  href="https://www.google.com/maps/place/JAS+INTERIOR/@22.9752267,72.5685398,17z/data=!3m1!4b1!4m6!3m5!1s0x395e85b813accfa1:0x690883fe6c0361d8"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-xl bg-white border border-[#eaeaea] hover:border-[#c8941a] text-[#111] font-semibold flex items-center gap-2 transition-all"
@@ -417,7 +417,7 @@ export default function AhmedabadLocationPage() {
                         Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Near Arvee Denim Factory, Narol, Ahmedabad, Gujarat – 382405
                       </p>
                       <a
-                        href="https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405"
+                        href="https://www.google.com/maps/place/JAS+INTERIOR/@22.9752267,72.5685398,17z/data=!3m1!4b1!4m6!3m5!1s0x395e85b813accfa1:0x690883fe6c0361d8"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c8941a] hover:underline mt-2"
@@ -467,7 +467,7 @@ export default function AhmedabadLocationPage() {
               {/* Map Embed */}
               <div className="lg:col-span-7 bg-white p-2 rounded-2xl border border-[#eaeaea] shadow-md h-[460px] sm:h-[500px]">
                 <iframe
-                  src="https://maps.google.com/maps?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.3208359006017!2d72.56853977531291!3d22.975226679206855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85b813accfa1%3A0x690883fe6c0361d8!2sJAS%20INTERIOR!5e0!3m2!1sen!2sin!4v1795865891183!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0, borderRadius: '12px' }}

@@ -57,6 +57,38 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
+
+        {/* Google Maps Embed */}
+        <div className="mt-12">
+          <div className="bg-white border border-[#eaeaea] rounded-3xl p-3 sm:p-4 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 pb-3 gap-2">
+              <div>
+                <h3 className="font-semibold text-lg text-[#111111]">JAS INTERIOR Factory & Experience Center</h3>
+                <p className="text-xs text-[#666666]">Plot No. 2, A-One Estate, Opp. Nayara Petrol Pump, Vishala Narol Highway, Narol, Ahmedabad – 382405</p>
+              </div>
+              <a
+                href="https://www.google.com/maps/place/JAS+INTERIOR/@22.9752267,72.5685398,17z/data=!3m1!4b1!4m6!3m5!1s0x395e85b813accfa1:0x690883fe6c0361d8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-outline-gold text-xs font-semibold w-fit"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+            <div className="w-full h-[400px] rounded-2xl overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.3208359006017!2d72.56853977531291!3d22.975226679206855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e85b813accfa1%3A0x690883fe6c0361d8!2sJAS%20INTERIOR!5e0!3m2!1sen!2sin!4v1795865891183!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                title="JAS INTERIOR Factory Google Map"
+              />
+            </div>
+          </div>
+        </div>
       </div>
     </MainLayout>
   )

@@ -64,8 +64,8 @@ const schemaOrg = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: '22.9734',
-    longitude: '72.5855',
+    latitude: '22.9752267',
+    longitude: '72.5685398',
   },
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
@@ -74,7 +74,7 @@ const schemaOrg = {
     closes: '20:00',
   },
   priceRange: '₹₹₹',
-  hasMap: 'https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405',
+  hasMap: 'https://www.google.com/maps/place/JAS+INTERIOR/@22.9752267,72.5685398,17z/data=!3m1!4b1!4m6!3m5!1s0x395e85b813accfa1:0x690883fe6c0361d8',
   areaServed: [
     { '@type': 'City', name: 'Ahmedabad' },
     { '@type': 'City', name: 'Gandhinagar' },
