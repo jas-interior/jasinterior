@@ -16,12 +16,13 @@ export const metadata: Metadata = {
   description:
     'JAS INTERIOR is a premium custom furniture manufacturer in Gujarat. Custom sofas, beds, wardrobes, dining tables, TV units & more. Made-to-order furniture across all Gujarat. Based in Ahmedabad.',
   keywords: [
-    'JAS Interior', 'JAS Interior Ahmedabad', 'custom furniture manufacturer Gujarat',
-    'premium furniture manufacturer Gujarat', 'custom furniture Ahmedabad',
-    'custom sofa manufacturer Ahmedabad', 'custom bed manufacturer Ahmedabad',
-    'custom wardrobe manufacturer Ahmedabad', 'custom dining table manufacturer',
-    'furniture manufacturer Ahmedabad', 'made to order furniture Gujarat',
-    'premium custom furniture Gujarat',
+    'JAS Interior', 'JAS Interior Ahmedabad', 'custom furniture manufacturer Ahmedabad',
+    'luxury sofa manufacturer Ahmedabad', 'furniture factory Narol Ahmedabad',
+    'custom furniture manufacturer Gujarat', 'sofa maker Ahmedabad',
+    'custom bed manufacturer Ahmedabad', 'custom wardrobe Ahmedabad',
+    'furniture shop in Bopal Ahmedabad', 'furniture showroom SG Highway Ahmedabad',
+    'furniture maker Sindhu Bhavan Road Ahmedabad', 'made to order furniture Ahmedabad',
+    'turnkey interior Ahmedabad', 'factory price furniture Ahmedabad',
   ],
   openGraph: {
     type: 'website',
@@ -74,10 +75,13 @@ const schemaOrg = {
   },
   priceRange: '₹₹₹',
   hasMap: 'https://maps.google.com/?q=Plot+No.+2,+A-One+Estate,+Opp.+Nayara+Petrol+Pump,+Vishala+Narol+Highway,+Near+Arvee+Denim+Factory,+Narol,+Ahmedabad+382405',
-  areaServed: {
-    '@type': 'State',
-    name: 'Gujarat',
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Ahmedabad' },
+    { '@type': 'City', name: 'Gandhinagar' },
+    { '@type': 'City', name: 'Vadodara' },
+    { '@type': 'City', name: 'Surat' },
+    { '@type': 'State', name: 'Gujarat' },
+  ],
   sameAs: [
     SITE_URL
   ]

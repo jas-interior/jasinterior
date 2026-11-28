@@ -13,7 +13,9 @@ export default function FeaturedProducts() {
 
   useEffect(() => {
     getFeaturedProducts(20).then((data) => {
-      setProducts(data)
+      // Show products with images to keep homepage clean
+      const withImages = data.filter((p) => p.images && p.images.length > 0 && p.images[0])
+      setProducts(withImages.length > 0 ? withImages : data)
       setLoading(false)
     })
   }, [])

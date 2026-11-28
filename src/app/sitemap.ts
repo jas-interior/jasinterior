@@ -5,19 +5,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.jasinterior.store'
 
   const routes = [
-    '',
-    '/about',
-    '/contact',
-    '/shop',
-    '/gallery',
-    '/custom-furniture',
-    '/locations/ahmedabad',
-    '/inquiry'
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    { path: '', priority: 1.0, freq: 'daily' as const },
+    { path: '/locations/ahmedabad', priority: 0.95, freq: 'daily' as const },
+    { path: '/shop', priority: 0.9, freq: 'daily' as const },
+    { path: '/gallery', priority: 0.9, freq: 'daily' as const },
+    { path: '/custom-furniture', priority: 0.85, freq: 'weekly' as const },
+    { path: '/turnkey-interior', priority: 0.85, freq: 'weekly' as const },
+    { path: '/about', priority: 0.7, freq: 'monthly' as const },
+    { path: '/contact', priority: 0.8, freq: 'weekly' as const },
+    { path: '/inquiry', priority: 0.8, freq: 'weekly' as const },
+  ].map((item) => ({
+    url: `${baseUrl}${item.path}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
+    changeFrequency: item.freq,
+    priority: item.priority,
   }))
 
   try {

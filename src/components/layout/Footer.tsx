@@ -13,8 +13,8 @@ const categories = [
 ]
 const quickLinks = [
   { name: 'Home', href: '/' }, { name: 'Shop', href: '/shop' }, { name: 'Design Gallery', href: '/gallery' },
-  { name: 'Custom Furniture', href: '/custom-furniture' }, { name: 'About Us', href: '/about' },
-  { name: 'Blog', href: '/blog' }, { name: 'Inquiry', href: '/inquiry' }, { name: 'Contact', href: '/contact' },
+  { name: 'Custom Furniture', href: '/custom-furniture' }, { name: 'Ahmedabad Factory', href: '/locations/ahmedabad' },
+  { name: 'About Us', href: '/about' }, { name: 'Blog', href: '/blog' }, { name: 'Inquiry', href: '/inquiry' }, { name: 'Contact', href: '/contact' },
 ]
 const policies = [
   { name: 'Privacy Policy', href: '/privacy-policy' },
@@ -136,8 +136,10 @@ export default function Footer() {
             </ul>
             <div className="bg-white rounded-lg p-4 border border-[#eaeaea]">
               <div className="text-xs font-semibold text-[#c8941a] uppercase tracking-widest mb-1">Service Area</div>
-              <p className="text-xs text-[#606060]">All Gujarat</p>
-              <p className="text-xs text-[#444] mt-1">Delivery charges are extra and confirmed separately.</p>
+              <p className="text-xs text-[#606060]">All Gujarat • Factory in Ahmedabad</p>
+              <Link href="/locations/ahmedabad" className="text-xs text-[#c8941a] font-semibold hover:underline block mt-1.5">
+                Visit Ahmedabad Factory &rarr;
+              </Link>
             </div>
           </div>
         </div>

@@ -16,8 +16,10 @@ export default function ServiceAreaSection() {
           Delivery charges are additional depending on location and order requirements.
         </div>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/inquiry" className="px-8 py-3.5 rounded-xl btn-gold font-semibold">Send Inquiry</Link>
-          <Link href="/contact" className="px-8 py-3.5 rounded-xl btn-outline-gold font-semibold">Contact Support</Link>
+          <Link href="/locations/ahmedabad" className="px-8 py-3.5 rounded-xl btn-gold font-semibold flex items-center justify-center gap-2">
+            <MapPin size={16} /> Visit Ahmedabad Factory
+          </Link>
+          <Link href="/inquiry" className="px-8 py-3.5 rounded-xl btn-outline-gold font-semibold">Send Inquiry</Link>
         </div>
       </div>
     </section>
