@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { createRazorpayOrder } from '@/lib/razorpay'
+import { createRazorpayOrder, RAZORPAY_KEY_ID } from '@/lib/razorpay'
 import { generateOrderNumber } from '@/lib/utils'
 
 export async function POST(req: Request) {
@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       orderNumber,
       razorpayOrderId: razorpayOrder.id,
       amount: totalAmount,
-      keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      keyId: RAZORPAY_KEY_ID,
     })
   } catch (err) {
     console.error('Payment create-order error:', err)
