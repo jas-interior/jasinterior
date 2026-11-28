@@ -38,7 +38,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
-    return [...routes, ...categoryRoutes, ...productRoutes]
+    const posts = await getBlogPosts()
+    const blogRoutes = posts.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: new Date(post.updated_at || post.published_at || new Date()),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    }))
+
+    return [...routes, ...categoryRoutes, ...productRoutes, ...blogRoutes]
   } catch (err) {
     console.error('Error generating sitemap dynamic routes:', err)
     return routes
