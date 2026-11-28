@@ -35,7 +35,7 @@ function NewBillBookForm() {
   const [advanceReceived, setAdvanceReceived] = useState(0)
   const [paymentMode, setPaymentMode] = useState('Cash')
   const [documentType, setDocumentType] = useState('Invoice')
-  const [createdBy, setCreatedBy] = useState('')
+  const [createdBy, setCreatedBy] = useState('Jafar Pathan')
   const [deliveryDate, setDeliveryDate] = useState('')
   const [terms, setTerms] = useState('1. Custom-made goods are non-returnable/non-exchangeable, subject to applicable law.\n2. Delivery, unloading & installation charges extra unless mentioned.\n3. Warranty as per mentioned terms; misuse, water/termite & normal wear not covered.\n4. Customer must verify product & specifications at delivery.\n5. Balance payment as agreed.')
 
@@ -201,8 +201,15 @@ function NewBillBookForm() {
             </select>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-[#eaeaea] shadow-sm flex-1">
-            <label className="block text-xs font-bold text-[#c8941a] uppercase tracking-widest mb-2">Issued By (Staff Name)</label>
-            <input type="text" placeholder="e.g. Rahul" value={createdBy} onChange={e => setCreatedBy(e.target.value)} className="w-full bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-[#c8941a] transition-colors font-semibold" />
+            <label className="block text-xs font-bold text-[#c8941a] uppercase tracking-widest mb-2">Issued By</label>
+            <select 
+              value={createdBy} 
+              onChange={e => setCreatedBy(e.target.value)} 
+              className="w-full bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-[#c8941a] transition-colors font-semibold text-gray-800"
+            >
+              <option value="Jafar Pathan">Jafar Pathan</option>
+              <option value="Aakash Parmar">Aakash Parmar</option>
+            </select>
           </div>
           {documentType === 'Order Form' && (
             <div className="bg-white p-4 rounded-2xl border border-[#eaeaea] shadow-sm flex-1">

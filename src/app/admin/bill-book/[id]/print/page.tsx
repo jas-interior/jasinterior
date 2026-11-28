@@ -279,9 +279,16 @@ export default function PrintBillPage() {
             </div>
             
             <div className="mt-8 text-center flex flex-col items-center justify-end">
-              <img src="/signature.png" alt="Signature" className="h-14 object-contain mb-[-8px] mix-blend-multiply" />
+              <img 
+                src={invoice.created_by && invoice.created_by.toLowerCase().includes('aakash') ? "/signature-aakash.png" : "/signature.png"} 
+                alt="Signature" 
+                className="h-14 object-contain mb-[-8px] mix-blend-multiply" 
+              />
               <div className="border-t-2 border-[#1e293b] pt-1 inline-block min-w-[200px]">
                 <p className="text-sm font-bold text-[#1e293b] uppercase tracking-wider">Authorized Signatory</p>
+                <p className="text-[11px] font-semibold text-gray-500 uppercase">
+                  {invoice.created_by && invoice.created_by.toLowerCase().includes('aakash') ? 'Aakash Parmar' : 'Jafar Pathan'}
+                </p>
               </div>
             </div>
           </div>

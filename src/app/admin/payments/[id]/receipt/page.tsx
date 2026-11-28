@@ -14,6 +14,8 @@ function PaymentReceiptPrint() {
   const balance = order_amount - paid_total
   const today = new Date().toLocaleDateString('en-IN')
   const receiptNum = `JAS-RCP-${Date.now().toString(36).toUpperCase().slice(-6)}`
+  const issued_by = params.get('issued_by') || ''
+  const isAakash = issued_by.toLowerCase().includes('aakash')
 
   return (
     <div className="min-h-screen bg-gray-100 py-6 print:py-0 print:bg-white text-black font-sans flex flex-col items-center">
@@ -162,9 +164,16 @@ function PaymentReceiptPrint() {
                 <p className="text-xs text-gray-400 mt-1">If you have any questions regarding this document, please contact us at +91 88665 31993.</p>
               </div>
               <div className="text-center flex flex-col items-center justify-end">
-                <img src="/signature.png" alt="Signature" className="h-12 object-contain mb-[-6px] mix-blend-multiply" />
+                <img 
+                  src={isAakash ? "/signature-aakash.png" : "/signature.png"} 
+                  alt="Signature" 
+                  className="h-12 object-contain mb-[-6px] mix-blend-multiply" 
+                />
                 <div className="border-t-2 border-[#1e293b] pt-1 min-w-[180px]">
                   <p className="text-xs font-bold text-[#1e293b] uppercase tracking-wider">Authorized Signatory</p>
+                  <p className="text-[10px] font-semibold text-gray-500 uppercase mt-0.5">
+                    {isAakash ? 'Aakash Parmar' : 'Jafar Pathan'}
+                  </p>
                 </div>
               </div>
             </div>

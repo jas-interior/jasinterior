@@ -64,7 +64,12 @@ export default function EditBillBookPage() {
         setCustomerMobile(inv.customer_mobile || '')
         setCustomerAddress(inv.customer_address || '')
         setDocumentType(inv.document_type || 'Invoice')
-        setCreatedBy(inv.created_by || '')
+        const rawCreatedBy = (inv.created_by || '').toLowerCase()
+        if (rawCreatedBy.includes('aakash')) {
+          setCreatedBy('Aakash Parmar')
+        } else {
+          setCreatedBy('Jafar Pathan')
+        }
         setDeliveryDate(inv.delivery_date || '')
         setDiscount(inv.discount || 0)
         setAdvanceReceived(inv.paid_amount || 0)
@@ -225,8 +230,15 @@ export default function EditBillBookPage() {
             </select>
           </div>
           <div className="bg-white p-4 rounded-2xl border border-[#eaeaea] shadow-sm flex-1">
-            <label className="block text-xs font-bold text-[#c8941a] uppercase tracking-widest mb-2">Issued By (Staff Name)</label>
-            <input type="text" placeholder="e.g. Rahul" value={createdBy} onChange={e => setCreatedBy(e.target.value)} className="w-full bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-[#c8941a] transition-colors font-semibold" />
+            <label className="block text-xs font-bold text-[#c8941a] uppercase tracking-widest mb-2">Issued By</label>
+            <select
+              value={createdBy}
+              onChange={e => setCreatedBy(e.target.value)}
+              className="w-full bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-[#c8941a] transition-colors font-semibold text-gray-800"
+            >
+              <option value="Jafar Pathan">Jafar Pathan</option>
+              <option value="Aakash Parmar">Aakash Parmar</option>
+            </select>
           </div>
           {documentType === 'Order Form' && (
             <div className="bg-white p-4 rounded-2xl border border-[#eaeaea] shadow-sm flex-1">
