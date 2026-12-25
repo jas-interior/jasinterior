@@ -1,8 +1,8 @@
 import Razorpay from 'razorpay'
 import crypto from 'crypto'
 
-export const RAZORPAY_KEY_ID = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_test_ToCdz7hxaRk8bU'
-export const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'vcy5yrzw3SQLTwOtv8oSt7b8'
+export const RAZORPAY_KEY_ID = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || 'rzp_live_UGFV5VeiDvng0M'
+export const RAZORPAY_KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || 'Lqsxn4rQGIwiOquc3qg621y3'
 
 export function getRazorpayInstance() {
   return new Razorpay({
