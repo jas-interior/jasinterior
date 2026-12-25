@@ -74,8 +74,9 @@ export async function POST(req: Request) {
       amount: totalAmount,
       keyId: RAZORPAY_KEY_ID,
     })
-  } catch (err) {
+  } catch (err: any) {
     console.error('Payment create-order error:', err)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    const message = err?.error?.description || err?.message || 'Internal server error'
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }
